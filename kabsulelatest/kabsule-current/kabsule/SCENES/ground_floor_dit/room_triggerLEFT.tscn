@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvykodcqw15uq"]
+
+[ext_resource type="Script" uid="uid://ctk6qog5k7jx" path="res://SCENES/ground_floor_dit/room_trigger.gd" id="1_tsejw"]
+[ext_resource type="Texture2D" uid="uid://csrhd87gqvuf7" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/dialog box medium.png" id="2_j8o7e"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_oum7f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbih8"]
+size = Vector2(154.77551, 238.07141)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xvim1"]
+content_margin_left = 65.0
+texture = ExtResource("2_j8o7e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b07cj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mtdvx"]
+line_spacing = 3.245
+font = ExtResource("3_oum7f")
+font_size = 64
+font_color = Color(0.50584936, 0.34662274, 0.24156561, 1)
+
+[node name="RoomTrigger" type="Area2D"]
+scale = Vector2(0.245, 0.245)
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_tsejw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(61.387756, 109.53571)
+shape = SubResource("RectangleShape2D_rbih8")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+visible = false
+offset_right = 499.54306
+offset_bottom = 97.01492
+scale = Vector2(0.67, 0.67)
+theme_override_styles/panel = SubResource("StyleBoxTexture_xvim1")
+
+[node name="Label" type="Label" parent="PanelContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76862746, 0.6039216, 0.42352942, 1)
+theme_override_fonts/font = ExtResource("3_oum7f")
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_b07cj")
+text = "Faculty"
+label_settings = SubResource("LabelSettings_mtdvx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

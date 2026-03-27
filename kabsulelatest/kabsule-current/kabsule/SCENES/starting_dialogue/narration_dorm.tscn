@@ -1,0 +1,177 @@
+[gd_scene load_steps=11 format=3 uid="uid://bqipii847t837"]
+
+[ext_resource type="Script" uid="uid://b8fsn3pidq4gk" path="res://SCENES/starting_dialogue/narration_dorm.gd" id="1_p1o7v"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="2_16wcq"]
+[ext_resource type="Texture2D" uid="uid://b2ff6sa1swi73" path="res://dialogue/FINAL/dialogue.png" id="3_q2kfu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ink6v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4jkr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1a6f"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gh6lm"]
+bg_color = Color(0.6666667, 0.4745098, 0.34901962, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6r2v"]
+bg_color = Color(0.9098039, 0.8117647, 0.6509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_772xn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9098039, 0.8117647, 0.6509804, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_16wcq"]
+default_font = ExtResource("2_16wcq")
+default_font_size = 26
+Button/colors/font_color = Color(0.3529412, 0.11764706, 0.0627451, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 1
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/font_sizes/font_size = 31
+Button/styles/disabled = SubResource("StyleBoxFlat_i4jkr")
+Button/styles/focus = SubResource("StyleBoxFlat_e1a6f")
+Button/styles/hover = SubResource("StyleBoxFlat_gh6lm")
+Button/styles/normal = SubResource("StyleBoxFlat_o6r2v")
+Button/styles/pressed = SubResource("StyleBoxFlat_772xn")
+
+[node name="Dorm Narration" type="Control"]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p1o7v")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+z_index = 5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer"]
+position = Vector2(573, 311)
+scale = Vector2(70, 70)
+shape = SubResource("RectangleShape2D_ink6v")
+action = "ui_accept"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="Control" parent="CanvasLayer2"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer2/DialogueBox"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -207.0
+offset_right = 1.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_q2kfu")
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer2/DialogueBox"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -179.0
+offset_right = 508.83582
+offset_bottom = -128.46004
+scale = Vector2(2.315, 2.315)
+theme_override_colors/default_color = Color(0.35334402, 0.11879457, 0.061644115, 1)
+theme_override_fonts/normal_font = ExtResource("2_16wcq")
+text = "test
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionList" type="VBoxContainer" parent="CanvasLayer2/DialogueBox"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 55.0
+offset_top = -123.0
+offset_right = -48.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_16wcq")
+theme_override_constants/separation = 20
+metadata/_edit_use_anchors_ = true

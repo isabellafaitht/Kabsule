@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmty85uf22hcp"]
+
+[ext_resource type="Script" uid="uid://1jwwtxfkpwr7" path="res://dialogue/FINAL/sample_dialogue.gd" id="1_58gi6"]
+[ext_resource type="Texture2D" uid="uid://b2ff6sa1swi73" path="res://dialogue/FINAL/dialogue.png" id="2_58gi6"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_vcrlo"]
+[ext_resource type="Texture2D" uid="uid://cymlcweg8q6hb" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Icons/interact.png" id="4_58gi6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k60lh"]
+
+[node name="DialogueUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_58gi6")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -239.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_58gi6")
+
+[node name="NameLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 26.0
+offset_right = 205.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.48235294, 0.32941177, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("3_vcrlo")
+theme_override_font_sizes/font_size = 31
+text = "Speaker Name"
+
+[node name="TextLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 63.0
+offset_right = 421.9851
+offset_bottom = 108.43762
+scale = Vector2(2.685, 2.685)
+theme_override_colors/font_color = Color(0.48397243, 0.33118233, 0.2305443, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_vcrlo")
+theme_override_font_sizes/font_size = 16
+text = "sample"
+autowrap_mode = 3
+
+[node name="NextIndicator" type="TextureRect" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 1018.0
+offset_top = 26.000008
+offset_right = 1075.9185
+offset_bottom = 69.00001
+texture = ExtResource("4_58gi6")
+
+[node name="TypeTimer" type="Timer" parent="."]
+process_mode = 3
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+position = Vector2(576, 360)
+scale = Vector2(60, 60)
+shape = SubResource("RectangleShape2D_k60lh")
+action = "ui_accept"
+
+[connection signal="timeout" from="TypeTimer" to="." method="_on_type_timer_timeout"]

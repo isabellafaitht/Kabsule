@@ -1,0 +1,209 @@
+[gd_scene load_steps=11 format=3 uid="uid://d3tjqh2575dkn"]
+
+[ext_resource type="Script" uid="uid://bne7ljwxogqnp" path="res://main_menu/main_menu.gd" id="1_3shxk"]
+[ext_resource type="FontFile" uid="uid://dfec57ffpbcj2" path="res://MiniGames/Quiz Game/fonts/PressStart2P-Regular.ttf" id="2_1hj21"]
+[ext_resource type="Texture2D" uid="uid://dmqe2bx2tcs68" path="res://main_menu/0c1c8e37-30e2-4b97-95f6-8d42ef269d9b-0.png" id="2_bws42"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_3f7m4"]
+[ext_resource type="Texture2D" uid="uid://2h5ig5d7cwyl" path="res://MiniGames/Assets/submit-button.png" id="4_6tl50"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_273u5"]
+texture = ExtResource("2_bws42")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wws0"]
+bg_color = Color(0.8857549, 0.8873183, 0.8802384, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hj21"]
+bg_color = Color(0, 0.61945105, 0.062031306, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_68vjf"]
+line_spacing = 1.0
+font = ExtResource("3_3f7m4")
+font_size = 100
+font_color = Color(0.22619325, 0.39023852, 0.15663591, 1)
+outline_size = 10
+outline_color = Color(0.17, 0.17, 0.17, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1hj21"]
+font = ExtResource("2_1hj21")
+font_size = 18
+outline_size = 18
+outline_color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_3shxk")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.5
+offset_top = -323.0
+offset_right = 575.5
+offset_bottom = 319.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_273u5")
+
+[node name="MAIN" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.154
+anchor_right = 0.5
+anchor_bottom = 1.154
+offset_left = -98.0
+offset_top = -521.445
+offset_right = 98.0
+offset_bottom = -280.445
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 11
+
+[node name="START" type="Button" parent="Panel/MAIN"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -193
+theme_override_fonts/font = ExtResource("3_3f7m4")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_4wws0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hj21")
+text = "START"
+icon = ExtResource("4_6tl50")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="OPTIONS" type="Button" parent="Panel/MAIN"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -193
+theme_override_fonts/font = ExtResource("3_3f7m4")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_4wws0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hj21")
+text = "OPTIONS"
+icon = ExtResource("4_6tl50")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="EXIT" type="Button" parent="Panel/MAIN"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -193
+theme_override_fonts/font = ExtResource("3_3f7m4")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_4wws0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hj21")
+text = "EXIT"
+icon = ExtResource("4_6tl50")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="LOAD GAME" type="Button" parent="Panel/MAIN"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -193
+theme_override_fonts/font = ExtResource("3_3f7m4")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_4wws0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hj21")
+text = "LOAD GAME"
+icon = ExtResource("4_6tl50")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -352.0
+offset_top = 103.0
+offset_right = 348.0
+offset_bottom = 203.0
+grow_horizontal = 2
+theme_override_constants/line_spacing = 1
+text = "KABSULE"
+label_settings = SubResource("LabelSettings_68vjf")
+horizontal_alignment = 1
+
+[node name="OPTION1" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.5
+offset_top = -162.0
+offset_right = 206.5
+offset_bottom = 184.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="OPTION1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.0
+offset_top = -168.0
+offset_right = 94.5
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "OPTIONS"
+label_settings = SubResource("LabelSettings_1hj21")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="option_exit" type="Button" parent="OPTION1"]
+layout_mode = 0
+offset_left = 363.5
+offset_top = 7.0
+offset_right = 405.5
+offset_bottom = 52.0
+theme_override_fonts/font = ExtResource("2_1hj21")
+theme_override_font_sizes/font_size = 26
+text = "x"
+
+[connection signal="pressed" from="Panel/MAIN/START" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Panel/MAIN/OPTIONS" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Panel/MAIN/EXIT" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Panel/MAIN/LOAD GAME" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="OPTION1/option_exit" to="." method="_on_option_exit_pressed"]

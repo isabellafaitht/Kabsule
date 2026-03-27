@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://cy7xoyevstoge"]
+
+[ext_resource type="Script" uid="uid://jl6744yjdynf" path="res://interaction/INTERACTION FOLDER/bulletin_board.gd" id="1_gpr8f"]
+[ext_resource type="Texture2D" uid="uid://boqufi2kycknj" path="res://School Daze Tileset/School Daze/Stage 1/Objects/Notice Board.png" id="1_ygxe7"]
+[ext_resource type="PackedScene" uid="uid://o805gdr52uxm" path="res://interaction/INTERACTION FOLDER/interactable.tscn" id="2_0qol5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygxe7"]
+size = Vector2(26, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gpr8f"]
+radius = 21.095022
+
+[node name="bulletin_board" type="StaticBody2D"]
+script = ExtResource("1_gpr8f")
+
+[node name="NoticeBoard" type="Sprite2D" parent="."]
+position = Vector2(26, 16)
+texture = ExtResource("1_ygxe7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(26, 16)
+shape = SubResource("RectangleShape2D_ygxe7")
+
+[node name="interactable" parent="." instance=ExtResource("2_0qol5")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable"]
+position = Vector2(26, 16)
+shape = SubResource("CircleShape2D_gpr8f")

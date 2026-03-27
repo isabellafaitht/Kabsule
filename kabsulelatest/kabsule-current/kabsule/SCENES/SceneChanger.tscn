@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmih7da182c65"]
+
+[ext_resource type="Script" uid="uid://81dc8wukh3yu" path="res://SCENES/SceneChanger.gd" id="1_rulgn"]
+[ext_resource type="PackedScene" uid="uid://bxlm7p60f64do" path="res://SCENES/TransitionLayer.tscn" id="2_t2ler"]
+
+[node name="SceneChanger" type="Node2D"]
+z_index = 100
+script = ExtResource("1_rulgn")
+
+[node name="TransitionLayer" parent="." instance=ExtResource("2_t2ler")]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://dwmoa2pp41fn0"]
+
+[ext_resource type="Texture2D" uid="uid://6lhvabr0cf4x" path="res://DIT Tilemap/try.png" id="1_rlox4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlox4"]
+size = Vector2(103.5, 302)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sq5bk"]
+size = Vector2(70, 152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u466w"]
+size = Vector2(28.75, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4w830"]
+size = Vector2(5.5, 34)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="Try" type="Sprite2D" parent="."]
+position = Vector2(130.75002, 166.70863)
+scale = Vector2(0.3235677, 0.32688758)
+texture = ExtResource("1_rlox4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(180.25, 185)
+shape = SubResource("RectangleShape2D_rlox4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(98, 110)
+shape = SubResource("RectangleShape2D_sq5bk")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(143.375, 316)
+shape = SubResource("RectangleShape2D_u466w")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="."]
+position = Vector2(217.25, 315.75)
+shape = SubResource("RectangleShape2D_u466w")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="."]
+position = Vector2(162.25, 339)
+shape = SubResource("RectangleShape2D_4w830")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="."]
+position = Vector2(200.25, 339)
+shape = SubResource("RectangleShape2D_4w830")

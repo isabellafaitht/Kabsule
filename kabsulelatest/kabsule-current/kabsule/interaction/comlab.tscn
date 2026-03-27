@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://7f6umrml12ho"]
+
+[ext_resource type="PackedScene" uid="uid://c3lhllxlaihsa" path="res://comlab.tscn" id="1_nk0ju"]
+
+[node name="comlab" instance=ExtResource("1_nk0ju")]
+position = Vector2(20, 1)

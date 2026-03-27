@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddxnvn8c1f3bf"]
+
+[ext_resource type="Script" uid="uid://l1m767clm7ke" path="res://SCENES/Inventory/ItemPickup.gd" id="1_gumqx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ed54n"]
+radius = 298.0
+
+[node name="ItemPickup" type="Area2D"]
+z_index = 5
+position = Vector2(-5, -1)
+scale = Vector2(0.04, 0.04)
+script = ExtResource("1_gumqx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_ed54n")

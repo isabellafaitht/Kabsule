@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3 uid="uid://ne71vo6m1lwe"]
+
+[ext_resource type="Script" uid="uid://i2phnelfrpg3" path="res://dialogue/FINAL/dialogue_sir_ralph.gd" id="1_20t1c"]
+[ext_resource type="Texture2D" uid="uid://cla1iipbrrn03" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/Premade dialog box  big.png" id="2_tda7w"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_27vds"]
+[ext_resource type="Texture2D" uid="uid://cm4uijim1n8bg" path="res://Humble Gift - Paper UI System v1.1/Sprites/Content/2 Icons/1.png" id="4_fs4g0"]
+[ext_resource type="Texture2D" uid="uid://evef8ipbr3t0" path="res://dialogue/FINAL/Adobe Express - file (2).png" id="5_tda7w"]
+
+[node name="DialogueUI(Sir)" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_20t1c")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -239.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_tda7w")
+
+[node name="NameLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 29.0
+offset_right = 401.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_27vds")
+theme_override_font_sizes/font_size = 31
+text = "Speaker Name"
+
+[node name="TextLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 83.0
+offset_right = 621.77045
+offset_bottom = 124.68619
+scale = Vector2(2.135, 2.135)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_27vds")
+theme_override_font_sizes/font_size = 16
+text = "sample"
+autowrap_mode = 3
+
+[node name="NextIndicator" type="TextureRect" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 1018.0
+offset_top = -2.2888184e-05
+offset_right = 1093.0
+offset_bottom = 74.99997
+texture = ExtResource("4_fs4g0")
+
+[node name="TypeTimer" type="Timer" parent="."]
+process_mode = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="AdobeExpressFile(2)" type="Sprite2D" parent="."]
+position = Vector2(146.39603, 516.6563)
+scale = Vector2(0.057281557, 0.057281557)
+texture = ExtResource("5_tda7w")
+
+[connection signal="timeout" from="TypeTimer" to="." method="_on_type_timer_timeout"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://hnfqcn8o68n4"]
+
+[ext_resource type="Script" uid="uid://bg1v7nbxk2nhj" path="res://main_menu/UI/achievement_layer.gd" id="1_114ku"]
+[ext_resource type="Texture2D" uid="uid://b2ff6sa1swi73" path="res://dialogue/FINAL/dialogue.png" id="2_ivtcq"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_gobu0"]
+[ext_resource type="Texture2D" uid="uid://ct3folqgdwqys" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/emojis-free/star.png" id="4_ivtcq"]
+
+[node name="AchievementLayer" type="CanvasLayer"]
+script = ExtResource("1_114ku")
+
+[node name="PopUpBox" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 267.0
+offset_top = 3.0
+offset_right = 307.0
+offset_bottom = 43.0
+
+[node name="Background" type="TextureRect" parent="PopUpBox"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 74.0
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("2_ivtcq")
+
+[node name="TitleLabel" type="Label" parent="PopUpBox"]
+layout_mode = 0
+offset_left = 24.000004
+offset_top = 25.0
+offset_right = 70.0
+offset_bottom = 53.0
+scale = Vector2(0.7, 0.7)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.6666667, 0.4745098, 0.34901962, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_gobu0")
+theme_override_font_sizes/font_size = 32
+text = "test"
+
+[node name="IconTexture" type="TextureRect" parent="PopUpBox"]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 27.000004
+offset_right = 326.02515
+offset_bottom = 71.02515
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("4_ivtcq")

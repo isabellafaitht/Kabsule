@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5kcj1ohxb17r"]
+
+[ext_resource type="Texture2D" uid="uid://fvw8mlhjt64b" path="res://f10912e4-4127-4d83-a470-fc552223e1d6_removalai_preview.png" id="1_a33em"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojjo4"]
+size = Vector2(290, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ryem"]
+size = Vector2(86, 34.5)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="F10912e441274d83A470Fc552223e1d6RemovalaiPreview" type="Sprite2D" parent="."]
+position = Vector2(204, 113)
+texture = ExtResource("1_a33em")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(214, 109)
+shape = SubResource("RectangleShape2D_ojjo4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(314, 208.25)
+shape = SubResource("RectangleShape2D_8ryem")

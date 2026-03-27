@@ -1,0 +1,189 @@
+[gd_scene load_steps=15 format=3 uid="uid://fjsa4s8a3rf1"]
+
+[ext_resource type="Texture2D" uid="uid://dr3jwg4t5txgg" path="res://SCENES/DIET_DCEE_CEIT/DIET-BUILDING/LECTURE_SCENES/Screenshot 2025-12-30 125204.png" id="1_ir0hl"]
+[ext_resource type="Script" uid="uid://cnpju8tiqo5om" path="res://SCENES/DIET_DCEE_CEIT/DIET-BUILDING/LECTURE_SCENES/lecture_left.gd" id="1_pc8o8"]
+[ext_resource type="PackedScene" uid="uid://d3fmmikh5amn7" path="res://CHARACTERS/NPC/student_boy_1.tscn" id="2_8mwkg"]
+[ext_resource type="PackedScene" uid="uid://bussecthf52iw" path="res://CHARACTERS/NPC/student_girl_1.tscn" id="3_3c43a"]
+[ext_resource type="Texture2D" uid="uid://b2ff6sa1swi73" path="res://dialogue/FINAL/dialogue.png" id="4_3c43a"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="5_pc8o8"]
+[ext_resource type="PackedScene" uid="uid://ox0xo1k7u04r" path="res://main_menu/UI/Clock System/clock_system.tscn" id="7_twkxv"]
+[ext_resource type="PackedScene" uid="uid://dm4rqnh5h31w3" path="res://SCENES/Inventory/MainUI.tscn" id="8_8dfnv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pc8o8"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sc1uu"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twkxv"]
+bg_color = Color(0.6666667, 0.4745098, 0.34901962, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dfnv"]
+bg_color = Color(0.9098039, 0.8117647, 0.6509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jih0t"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9098039, 0.8117647, 0.6509804, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_sc1uu"]
+default_font = ExtResource("5_pc8o8")
+default_font_size = 26
+Button/colors/font_color = Color(0.3529412, 0.11764706, 0.0627451, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 1
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/font_sizes/font_size = 31
+Button/styles/disabled = SubResource("StyleBoxFlat_pc8o8")
+Button/styles/focus = SubResource("StyleBoxFlat_sc1uu")
+Button/styles/hover = SubResource("StyleBoxFlat_twkxv")
+Button/styles/normal = SubResource("StyleBoxFlat_8dfnv")
+Button/styles/pressed = SubResource("StyleBoxFlat_jih0t")
+
+[node name="Lecture" type="Node2D"]
+script = ExtResource("1_pc8o8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(537, 305)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("1_ir0hl")
+
+[node name="StudentBoy1" parent="." instance=ExtResource("2_8mwkg")]
+position = Vector2(609, 374)
+
+[node name="StudentBoy2" parent="." instance=ExtResource("2_8mwkg")]
+position = Vector2(492, 293)
+
+[node name="student_girl_1" parent="." instance=ExtResource("3_3c43a")]
+position = Vector2(546, 353)
+
+[node name="student_girl_2" parent="." instance=ExtResource("3_3c43a")]
+position = Vector2(491, 373)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(921, 307)
+zoom = Vector2(2.45, 2.45)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/DialogueBox"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -207.0
+offset_right = 1.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_3c43a")
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/DialogueBox"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -179.0
+offset_right = 508.83582
+offset_bottom = -128.46004
+scale = Vector2(2.315, 2.315)
+theme_override_colors/default_color = Color(0.35334402, 0.11879457, 0.061644115, 1)
+theme_override_fonts/normal_font = ExtResource("5_pc8o8")
+text = "test
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionList" type="VBoxContainer" parent="CanvasLayer/DialogueBox"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 55.0
+offset_top = -123.0
+offset_right = -48.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_sc1uu")
+theme_override_constants/separation = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="CamStart" type="Marker2D" parent="."]
+position = Vector2(921, 310)
+
+[node name="CamEnd" type="Marker2D" parent="."]
+position = Vector2(414, 305)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -364.0
+offset_right = 1652.0
+offset_bottom = 712.0
+color = Color(0, 0, 0, 1)
+
+[node name="ProfessorSpawnPoint" type="Marker2D" parent="."]
+position = Vector2(434, 299)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ClockSystem" parent="HUD" instance=ExtResource("7_twkxv")]
+
+[node name="MainUI" parent="HUD" instance=ExtResource("8_8dfnv")]

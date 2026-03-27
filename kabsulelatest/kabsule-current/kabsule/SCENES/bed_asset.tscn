@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvpphffpdsxqh"]
+
+[ext_resource type="Texture2D" uid="uid://c4pe3niib742b" path="res://1ba9c20a-e920-468d-ba67-8ded3ce03db8_removalai_preview.png" id="1_7mcqo"]
+[ext_resource type="Script" uid="uid://cvwpccw36gxrs" path="res://SCENES/DORM/bed_asset.gd" id="1_cmg7r"]
+[ext_resource type="PackedScene" uid="uid://n2s0fym042t" path="res://SCENES/Sleeping/sleeping-scene.tscn" id="2_nv47g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mcqo"]
+size = Vector2(147, 177)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmg7r"]
+size = Vector2(186, 275)
+
+[node name="Bed" type="StaticBody2D"]
+script = ExtResource("1_cmg7r")
+sleep_scene = ExtResource("2_nv47g")
+
+[node name="Sprite2d" type="Sprite2D" parent="."]
+position = Vector2(113, 109)
+texture = ExtResource("1_7mcqo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(110.5, 150.5)
+shape = SubResource("RectangleShape2D_7mcqo")
+
+[node name="InteractArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+position = Vector2(128, 127.5)
+shape = SubResource("RectangleShape2D_cmg7r")

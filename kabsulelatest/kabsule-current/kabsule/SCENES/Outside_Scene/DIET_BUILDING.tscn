@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://d18u5gvbkr11e"]
+
+[ext_resource type="Texture2D" uid="uid://vymawbyfe27k" path="res://SCENES/DIET_DCEE_CEIT/Building/ceit-hallway/DIT Tilemap/DIET.png" id="1_p830d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv7ub"]
+size = Vector2(444, 215)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jshu4"]
+size = Vector2(192, 66)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p830d"]
+radius = 35.17101
+
+[node name="DIET" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(275, 171)
+scale = Vector2(0.2169541, 0.21695405)
+texture = ExtResource("1_p830d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(280, 148.5)
+shape = SubResource("RectangleShape2D_tv7ub")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(153, 281)
+shape = SubResource("RectangleShape2D_jshu4")
+debug_color = Color(0.95425063, 2.9841065e-06, 0.55190396, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(406, 282)
+shape = SubResource("RectangleShape2D_jshu4")
+debug_color = Color(0.95425063, 2.9841065e-06, 0.55190396, 0.41960785)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="."]
+position = Vector2(72, 163)
+shape = SubResource("CircleShape2D_p830d")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="."]
+position = Vector2(485, 164)
+shape = SubResource("CircleShape2D_p830d")

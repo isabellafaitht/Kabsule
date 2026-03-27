@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0y3k615q5lvb"]
+
+[ext_resource type="Texture2D" uid="uid://cm4pexgo1l8no" path="res://MetroCity/CharacterModel/Character Model (2).png" id="1_ckj0p"]
+[ext_resource type="Texture2D" uid="uid://ch4bugt4gqyhd" path="res://MetroCity/Outfits/Outfit6.png" id="2_wbxa4"]
+[ext_resource type="Texture2D" uid="uid://d331tsckyp678" path="res://MetroCity/Hair/Hair2 (2).png" id="3_ckj0p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7rsy"]
+size = Vector2(20, 47)
+
+[node name="Area2D" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 6)
+texture = ExtResource("1_ckj0p")
+hframes = 24
+vframes = 6
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+texture = ExtResource("2_wbxa4")
+hframes = 24
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+texture = ExtResource("3_ckj0p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_i7rsy")

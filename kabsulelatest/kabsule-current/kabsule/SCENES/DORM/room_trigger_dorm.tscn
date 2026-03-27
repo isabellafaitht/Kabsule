@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxnnw8eufodn1"]
+
+[ext_resource type="Script" uid="uid://d2qnx8h6v6ia3" path="res://SCENES/DORM/room_trigger_dorm.gd" id="1_niqq2"]
+[ext_resource type="Texture2D" uid="uid://bklxbbir37dme" path="res://dialogue/Chat_Bubble.png" id="2_3jlb5"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_4fw33"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7seow"]
+size = Vector2(16, 39.25)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ja1u0"]
+content_margin_left = 70.0
+content_margin_right = 79.0
+content_margin_bottom = 19.0
+texture = ExtResource("2_3jlb5")
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_niqq2")
+room_name = "Shh.. Your dormmate is sleeping"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(9, 19.375)
+shape = SubResource("RectangleShape2D_7seow")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+z_index = 50
+offset_left = -5.9999995
+offset_top = -19.0
+offset_right = 512.55206
+offset_bottom = 219.91403
+scale = Vector2(0.17, 0.17)
+theme_override_styles/panel = SubResource("StyleBoxTexture_ja1u0")
+
+[node name="Label" type="Label" parent="PanelContainer"]
+z_index = 51
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_4fw33")
+theme_override_font_sizes/font_size = 59
+text = "test"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

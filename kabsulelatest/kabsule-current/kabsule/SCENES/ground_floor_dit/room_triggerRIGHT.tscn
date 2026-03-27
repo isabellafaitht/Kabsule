@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://bkmpx2ye0k52i"]
+
+[ext_resource type="Script" uid="uid://ctk6qog5k7jx" path="res://SCENES/ground_floor_dit/room_trigger.gd" id="1_y26nj"]
+[ext_resource type="Texture2D" uid="uid://mux057su2nul" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/dialog box big - Copy.png" id="2_y26nj"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_tf70k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbih8"]
+size = Vector2(171.42859, 238.07141)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xvim1"]
+content_margin_left = 56.0
+texture = ExtResource("2_y26nj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b07cj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mtdvx"]
+line_spacing = 3.03
+font = ExtResource("3_tf70k")
+font_size = 64
+font_color = Color(0.6666667, 0.4745098, 0.34901962, 1)
+
+[node name="RoomTrigger" type="Area2D"]
+scale = Vector2(0.245, 0.245)
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_y26nj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(118.36735, 109.53571)
+shape = SubResource("RectangleShape2D_rbih8")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+offset_left = -138.77551
+offset_top = -16.32653
+offset_right = 360.76755
+offset_bottom = 80.68839
+rotation = -6.2831855
+scale = Vector2(0.67, 0.67)
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xvim1")
+
+[node name="Label" type="Label" parent="PanelContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.005661158, 0.005661149, 0.00566115, 1)
+theme_override_fonts/font = ExtResource("3_tf70k")
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_b07cj")
+text = "Faculty"
+label_settings = SubResource("LabelSettings_mtdvx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

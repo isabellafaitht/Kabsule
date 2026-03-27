@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://dirtptc5wfy6a"]
+
+[ext_resource type="Texture2D" uid="uid://bd4jhy55616hy" path="res://SCENES/DIET_DCEE_CEIT/Building/ceit-hallway/DIT Tilemap/Dit_Building.png" id="1_hw8kh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx6il"]
+size = Vector2(212, 304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rt4rl"]
+size = Vector2(78, 46)
+
+[node name="DIT_BUILDING" type="StaticBody2D"]
+
+[node name="Download" type="Sprite2D" parent="."]
+position = Vector2(157, 198.00002)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("1_hw8kh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(159, 184)
+shape = SubResource("RectangleShape2D_bx6il")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(92, 359)
+shape = SubResource("RectangleShape2D_rt4rl")
+debug_color = Color(0.9681173, 0, 0.4729858, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(227, 359)
+shape = SubResource("RectangleShape2D_rt4rl")
+debug_color = Color(0.9681173, 0, 0.4729858, 0.41960785)

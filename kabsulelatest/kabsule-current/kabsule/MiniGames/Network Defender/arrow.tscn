@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://do2la1nptkhd0"]
+
+[ext_resource type="Script" uid="uid://cipgtdfen77px" path="res://MiniGames/Network Defender/arrow.gd" id="1_sdrlf"]
+[ext_resource type="Texture2D" uid="uid://dem07sw1butuw" path="res://GAME ASSETS/Tiny RPG Character Asset Pack v1.03 -Free Soldier&Orc/Arrow(Projectile)/Arrow01(32x32).png" id="2_gvwpy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suo81"]
+
+[node name="arrow" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_sdrlf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-2.3841858e-07, 2.3841858e-07)
+scale = Vector2(0.8125, 0.8125)
+texture = ExtResource("2_gvwpy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_suo81")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

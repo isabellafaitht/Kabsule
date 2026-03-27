@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://lxgy5dhs4d7o"]
+
+[ext_resource type="Script" uid="uid://dp3e4vilrqqg1" path="res://dialogue/dialogue.gd" id="1_vigd0"]
+[ext_resource type="Texture2D" uid="uid://dlssmiov7jxno" path="res://DIT Tilemap/CHAT BUBBLE.png" id="2_vigd0"]
+
+[node name="Dialogue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 112.00006
+offset_top = 231.00003
+offset_right = -670.56287
+offset_bottom = -324.77472
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.865, 1.865)
+script = ExtResource("1_vigd0")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -5.8981514
+offset_top = -74.53085
+offset_right = 90.0804
+offset_bottom = -44.50404
+texture = ExtResource("2_vigd0")
+region_rect = Rect2(-0.18, -12.624268, 1524.0253, 719.6135)
+
+[node name="Name" type="RichTextLabel" parent="NinePatchRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 3.753357
+offset_top = 2.1447754
+offset_right = 69.74634
+offset_bottom = 26.89215
+scale = Vector2(0.2, 0.2)
+text = "Name"
+
+[node name="Text" type="RichTextLabel" parent="NinePatchRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 5.3619246
+offset_top = 6.434326
+offset_right = 311.19055
+offset_bottom = 54.095932
+scale = Vector2(0.27, 0.27)
+text = "Chatting...."

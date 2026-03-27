@@ -1,0 +1,183 @@
+[gd_scene load_steps=19 format=3 uid="uid://bx787f5nk0e0v"]
+
+[ext_resource type="Texture2D" uid="uid://bqpnxpkcl0uix" path="res://SCENES/DIET_DCEE_CEIT/Screenshot 2025-12-29 163351.png" id="1_4e5hy"]
+[ext_resource type="Script" uid="uid://dejwnt04bvsub" path="res://SCENES/ground_floor_dit/SCRIPTS/outside_dit.gd" id="1_r5xhy"]
+[ext_resource type="PackedScene" uid="uid://h3qac5tpl38v" path="res://CHARACTERS/STUDENT/student (2).tscn" id="2_pxp6f"]
+[ext_resource type="Script" uid="uid://rmrjxroddnl4" path="res://CHARACTERS/STUDENT/camera_2d.gd" id="3_bvxvk"]
+[ext_resource type="PackedScene" uid="uid://dirtptc5wfy6a" path="res://SCENES/Outside_Scene/DIT_BUILDING.tscn" id="3_pxp6f"]
+[ext_resource type="PackedScene" uid="uid://dwmoa2pp41fn0" path="res://SCENES/Outside_Scene/CEIT_BUILDING.tscn" id="4_c45im"]
+[ext_resource type="Texture2D" uid="uid://cm7aauo0s03uw" path="res://SCENES/DIET_DCEE_CEIT/Building/ceit-hallway/DIT Tilemap/try - Copy.png" id="5_bvxvk"]
+[ext_resource type="Script" uid="uid://frkhc7j5bve0" path="res://SCENES/Outside_Scene/door_blocker.gd" id="8_o6buh"]
+[ext_resource type="PackedScene" uid="uid://ox0xo1k7u04r" path="res://main_menu/UI/Clock System/clock_system.tscn" id="9_f46dc"]
+[ext_resource type="PackedScene" uid="uid://dm4rqnh5h31w3" path="res://SCENES/Inventory/MainUI.tscn" id="10_3tt4r"]
+[ext_resource type="Script" uid="uid://cmjtqy7fqocfk" path="res://SCENES/Outside_Scene/day_night_cycle.gd" id="11_sxnji"]
+[ext_resource type="Gradient" uid="uid://bewmbx1kifo7s" path="res://SCENES/Outside_Scene/gradient.tres" id="12_t11hq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7pabj"]
+size = Vector2(58, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f46dc"]
+size = Vector2(58, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3tt4r"]
+size = Vector2(59, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxnji"]
+size = Vector2(69, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t11hq"]
+size = Vector2(20, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xaf5i"]
+size = Vector2(35.5, 14)
+
+[node name="DIT_OUTSIDE" type="Node2D"]
+script = ExtResource("1_r5xhy")
+
+[node name="BG" type="TextureRect" parent="."]
+offset_top = -11.0
+offset_right = 1123.0
+offset_bottom = 706.0
+texture = ExtResource("1_4e5hy")
+
+[node name="CharacterBody2D" parent="." groups=["player"] instance=ExtResource("2_pxp6f")]
+z_index = 10
+position = Vector2(656, 572)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" node_paths=PackedStringArray("bounds_node")]
+zoom = Vector2(2.45, 2.45)
+script = ExtResource("3_bvxvk")
+bounds_node = NodePath("../../CameraBounds/DIT_Bounds")
+
+[node name="BUILDINGS" type="Node2D" parent="."]
+
+[node name="DIT_BUILDING" parent="BUILDINGS" instance=ExtResource("3_pxp6f")]
+position = Vector2(124, -4)
+
+[node name="CEIT" parent="BUILDINGS" instance=ExtResource("4_c45im")]
+z_index = 11
+position = Vector2(361, 36)
+
+[node name="Sprite2D" type="Sprite2D" parent="BUILDINGS"]
+position = Vector2(491.204, 372)
+scale = Vector2(0.32498953, 0.3242903)
+texture = ExtResource("5_bvxvk")
+
+[node name="CameraBounds" type="Node2D" parent="."]
+
+[node name="DIT_Bounds" type="ReferenceRect" parent="CameraBounds"]
+z_index = 20
+offset_left = 68.0
+offset_right = 1049.0
+offset_bottom = 740.0
+scale = Vector2(0.905, 0.905)
+border_color = Color(0.96288985, 0.19036031, 5.7756904e-07, 1)
+border_width = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="DoorBlocker" type="Node2D" parent="."]
+position = Vector2(106, 234)
+script = ExtResource("8_o6buh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="DoorBlocker"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBlocker/StaticBody2D"]
+z_index = 20
+position = Vector2(177, 113)
+shape = SubResource("RectangleShape2D_7pabj")
+debug_color = Color(0.9169204, 5.7756904e-07, 0.48176163, 0.41960785)
+
+[node name="DialogueArea" type="Area2D" parent="DoorBlocker"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBlocker/DialogueArea"]
+z_index = 20
+position = Vector2(177, 116)
+shape = SubResource("RectangleShape2D_f46dc")
+debug_color = Color(0.8112247, 0.25774735, 0.79751784, 0.41960785)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ClockSystem" parent="HUD" instance=ExtResource("9_f46dc")]
+
+[node name="MainUI" parent="HUD" instance=ExtResource("10_3tt4r")]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -67.0
+offset_top = -59.0
+offset_right = 1174.0
+offset_bottom = 43.0
+color = Color(0.8509804, 0.7882353, 0.7254902, 1)
+
+[node name="To_DIT" type="Area2D" parent="."]
+position = Vector2(-37, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="To_DIT"]
+position = Vector2(321.5, 314)
+shape = SubResource("RectangleShape2D_3tt4r")
+debug_color = Color(0.38666847, 0.51404274, 0.876086, 0.41960785)
+
+[node name="To_Dorm" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="To_Dorm"]
+position = Vector2(659, 618)
+shape = SubResource("RectangleShape2D_sxnji")
+debug_color = Color(0.5286548, 0.44309667, 0.92767876, 0.41960785)
+
+[node name="MARKER" type="Node2D" parent="."]
+
+[node name="Default" type="Marker2D" parent="MARKER"]
+position = Vector2(658, 550)
+
+[node name="DIT_Outside" type="Marker2D" parent="MARKER"]
+position = Vector2(284, 369)
+
+[node name="dit_spawn" type="Marker2D" parent="MARKER"]
+position = Vector2(660, 531)
+
+[node name="ouside_spawn" type="Marker2D" parent="MARKER"]
+position = Vector2(660, 584)
+
+[node name="Spawn_DIT" type="Marker2D" parent="MARKER"]
+position = Vector2(121, 432)
+
+[node name="DayNightCycle" type="CanvasModulate" parent="."]
+script = ExtResource("11_sxnji")
+day_night_gradient = ExtResource("12_t11hq")
+
+[node name="To_DIET" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="To_DIET"]
+position = Vector2(93, 438)
+shape = SubResource("RectangleShape2D_t11hq")
+debug_color = Color(0.8548861, 0.00079357985, 0.88963115, 0.41960785)
+
+[node name="ToCEIT" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToCEIT"]
+position = Vector2(542, 368)
+shape = SubResource("RectangleShape2D_xaf5i")
+debug_color = Color(0.89163315, 0.31181338, 0.23849148, 0.41960785)
+
+[node name="DoorBlocker2" type="Node2D" parent="."]
+position = Vector2(365, 261)
+script = ExtResource("8_o6buh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="DoorBlocker2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBlocker2/StaticBody2D"]
+z_index = 20
+position = Vector2(177, 113)
+shape = SubResource("RectangleShape2D_7pabj")
+debug_color = Color(0.9169204, 5.7756904e-07, 0.48176163, 0.41960785)
+
+[node name="DialogueArea" type="Area2D" parent="DoorBlocker2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBlocker2/DialogueArea"]
+z_index = 20
+position = Vector2(177, 116)
+shape = SubResource("RectangleShape2D_f46dc")
+debug_color = Color(0.8112247, 0.25774735, 0.79751784, 0.41960785)
+
+[connection signal="body_entered" from="To_DIT" to="." method="_on_to_dit_body_entered"]
+[connection signal="body_entered" from="To_Dorm" to="." method="_on_to_dorm_body_entered"]
+[connection signal="body_entered" from="To_DIET" to="." method="_on_to_diet_body_entered"]

@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://gr0binygci3q"]
+
+[sub_resource type="Gradient" id="Gradient_20p23"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.018348623, 0.58715594, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.19908571, 0.19908568, 0.19908568, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wn04p"]
+gradient = SubResource("Gradient_20p23")
+width = 89
+fill_from = Vector2(0.4682081, 1)
+fill_to = Vector2(0.46242774, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6etvq"]
+blend_mode = 1
+
+[node name="WindowLight" type="Node2D"]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(124, 30)
+scale = Vector2(0.15730329, 1.0625)
+texture = SubResource("GradientTexture2D_wn04p")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+material = SubResource("CanvasItemMaterial_6etvq")
+position = Vector2(329.00003, 71)
+scale = Vector2(0.98706895, 1.0546875)
+color = Color(4.0001154, 4.0001154, 4.0001154, 0.11764706)
+polygon = PackedVector2Array(-213.76422, -70.162964, -213.76422, -61.62963, -202.62012, -61.62963, -202.62012, -63.73151, -202.6201, -70.162964)
+uv = PackedVector2Array(-265.5, -80.5, -301.5, -15.5, -138.5, 19.5, -173.5, -74.5)

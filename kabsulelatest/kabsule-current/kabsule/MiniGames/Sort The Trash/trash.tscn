@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bx0fqesoqen7g"]
+
+[ext_resource type="Script" uid="uid://b8ehdpbae46x3" path="res://MiniGames/Sort The Trash/trash.gd" id="1_m1shd"]
+[ext_resource type="Texture2D" uid="uid://bjdewsjleqp28" path="res://MiniGames/Sort The Trash/assets/images/apple.png" id="2_kmoji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k68is"]
+size = Vector2(50.5, 44.75)
+
+[node name="trash" type="Area2D" groups=["trash"]]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_m1shd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(41, 32.999996)
+scale = Vector2(0.21812084, 0.21812084)
+texture = ExtResource("2_kmoji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(39, 32)
+shape = SubResource("RectangleShape2D_k68is")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

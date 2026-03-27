@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://bjdi1i1212pdo"]
+
+[ext_resource type="Script" uid="uid://cg87e0lioik6g" path="res://SCENES/DORM/SCRIPTS/dorm_kwarto.gd" id="1_2jw8c"]
+[ext_resource type="PackedScene" uid="uid://h3qac5tpl38v" path="res://CHARACTERS/STUDENT/student (2).tscn" id="1_mh8ni"]
+[ext_resource type="Texture2D" uid="uid://b0oelnpkivdh6" path="res://SCENES/DORM/Screenshot 2025-12-29 154516.png" id="2_roeeg"]
+[ext_resource type="PackedScene" uid="uid://bvpphffpdsxqh" path="res://SCENES/bed_asset.tscn" id="3_ibnbq"]
+[ext_resource type="PackedScene" uid="uid://ox0xo1k7u04r" path="res://main_menu/UI/Clock System/clock_system.tscn" id="5_0tgyl"]
+[ext_resource type="PackedScene" uid="uid://dm4rqnh5h31w3" path="res://SCENES/Inventory/MainUI.tscn" id="6_awbtq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8f37"]
+size = Vector2(20, 141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2qk7"]
+size = Vector2(155, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkeve"]
+size = Vector2(20, 141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujuyg"]
+size = Vector2(77, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1pnb"]
+size = Vector2(79, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6j5wa"]
+size = Vector2(44, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xdgt"]
+size = Vector2(21, 6)
+
+[node name="sample scene" type="Node2D"]
+script = ExtResource("1_2jw8c")
+
+[node name="CharacterBody2D" parent="." groups=["player"] instance=ExtResource("1_mh8ni")]
+position = Vector2(571, 274)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+zoom = Vector2(2.45, 2.45)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -2
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 395.00003
+offset_top = 143.0
+offset_right = 945.0
+offset_bottom = 651.0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_roeeg")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -5
+offset_left = -18.0
+offset_top = -6.0
+offset_right = 1135.0
+offset_bottom = 645.0
+color = Color(0.019607844, 0.043137256, 0.07450981, 1)
+
+[node name="Bed" parent="." instance=ExtResource("3_ibnbq")]
+z_index = -1
+position = Vector2(449, 228.99998)
+scale = Vector2(0.295, 0.295)
+
+[node name="Collisions" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(447, 259.5)
+shape = SubResource("RectangleShape2D_c8f37")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(534, 207)
+shape = SubResource("RectangleShape2D_h2qk7")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(622, 260.5)
+shape = SubResource("RectangleShape2D_bkeve")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(487, 336)
+shape = SubResource("RectangleShape2D_ujuyg")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(583, 336)
+shape = SubResource("RectangleShape2D_h1pnb")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(533, 354)
+shape = SubResource("RectangleShape2D_6j5wa")
+
+[node name="To_Second" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="To_Second"]
+position = Vector2(534, 342)
+shape = SubResource("RectangleShape2D_5xdgt")
+debug_color = Color(0.73789614, 0.30735356, 0.8824142, 0.41960785)
+
+[node name="Default" type="Marker2D" parent="."]
+position = Vector2(534, 322)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ClockSystem" parent="HUD" instance=ExtResource("5_0tgyl")]
+
+[node name="MainUI" parent="HUD" instance=ExtResource("6_awbtq")]
+
+[connection signal="body_entered" from="To_Second" to="." method="_on_default_body_entered"]

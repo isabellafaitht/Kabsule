@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://nixwokxu2aco"]
+
+[ext_resource type="Script" uid="uid://hw5yarl80gnc" path="res://SCENES/Inventory/InventoryPanel.gd" id="1_3pngs"]
+[ext_resource type="Texture2D" uid="uid://byxh7dqjrwjyf" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/emojis-free/emoji style ui/inventory_dark (1).png" id="1_w4div"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ojxc"]
+content_margin_left = 4.0
+texture = ExtResource("1_w4div")
+expand_margin_left = 25.0
+expand_margin_top = 40.0
+expand_margin_bottom = 35.0
+
+[node name="InventoryPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 400)
+offset_left = 15.0
+offset_right = 50.0
+offset_bottom = 400.0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_3ojxc")
+script = ExtResource("1_3pngs")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/v_separation = 12

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://cnqflklq351aw"]
+
+[ext_resource type="PackedScene" uid="uid://s002fewv8tov" path="res://dit_ground_floor.tscn" id="1_uu6xs"]
+[ext_resource type="TileSet" uid="uid://caywoiw3qemo1" path="res://tilesets/dit_ground.tres" id="2_cm0pq"]
+[ext_resource type="PackedScene" path="res://student.tscn" id="2_r0du0"]
+[ext_resource type="PackedScene" uid="uid://b70jc2oivmwsr" path="res://first_floor.tscn" id="3_r0du0"]
+[ext_resource type="TileSet" uid="uid://v2wjnt74464n" path="res://tilesets/dit_hallway.tres" id="5_fos0i"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="dit ground floor2" parent="." instance=ExtResource("1_uu6xs")]
+z_index = -5
+position = Vector2(465, 349)
+tile_set = ExtResource("2_cm0pq")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_r0du0")]
+position = Vector2(456, 355)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+zoom = Vector2(1.675, 1.675)
+
+[node name="first floor" parent="." instance=ExtResource("3_r0du0")]
+z_index = -5
+position = Vector2(466, 348)
+tile_set = ExtResource("5_fos0i")

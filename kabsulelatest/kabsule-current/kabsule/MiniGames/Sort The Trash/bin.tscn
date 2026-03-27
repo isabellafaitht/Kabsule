@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyqr354hrngk2"]
+
+[ext_resource type="Script" uid="uid://de6ow7pycs1rw" path="res://MiniGames/Sort The Trash/bin.gd" id="1_cmg8t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0e3s"]
+size = Vector2(59, 73)
+
+[node name="Bin" type="Area2D"]
+script = ExtResource("1_cmg8t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(15.437502, 11.437502)
+scale = Vector2(0.16175, 0.16175)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(14.5, 12)
+shape = SubResource("RectangleShape2D_s0e3s")

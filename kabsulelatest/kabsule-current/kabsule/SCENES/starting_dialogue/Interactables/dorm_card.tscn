@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://ci2dk43kk5802"]
+
+[ext_resource type="Script" uid="uid://cyv6u8cs0aqdd" path="res://SCENES/starting_dialogue/Interactables/dorm_card.gd" id="1_nu3yu"]
+[ext_resource type="Texture2D" uid="uid://c15gey4ohmxu" path="res://GAME ASSETS/Screenshot 2025-12-20 033450.png" id="1_wlhjd"]
+[ext_resource type="Texture2D" uid="uid://b2ff6sa1swi73" path="res://dialogue/FINAL/dialogue.png" id="2_vcba1"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="3_nu3yu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wlhjd"]
+radius = 16.27882
+
+[node name="DormCard" type="Area2D"]
+process_mode = 3
+script = ExtResource("1_nu3yu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -0.9999995)
+scale = Vector2(0.4166667, 0.41666666)
+texture = ExtResource("1_wlhjd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wlhjd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/DialogueBox"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -207.0
+offset_right = 1.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_vcba1")
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/DialogueBox"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -179.0
+offset_right = 508.83582
+offset_bottom = -128.46004
+scale = Vector2(2.315, 2.315)
+theme_override_colors/default_color = Color(0.35334402, 0.11879457, 0.061644115, 1)
+theme_override_fonts/normal_font = ExtResource("3_nu3yu")
+text = "test
+"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

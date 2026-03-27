@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://cptqyyi313hf1"]
+
+[ext_resource type="PackedScene" uid="uid://cxc2jhygkabhj" path="res://interaction/interactable.tscn" id="2_a6bcu"]
+[ext_resource type="Texture2D" uid="uid://boqufi2kycknj" path="res://School Daze Tileset/School Daze/Stage 1/Objects/Notice Board.png" id="2_o301o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08x67"]
+radius = 9.219544
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3lw4m"]
+radius = 12.0415945
+
+[node name="bulletin" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_08x67")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_o301o")
+
+[node name="interactable" parent="." instance=ExtResource("2_a6bcu")]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="interactable"]
+shape = SubResource("CircleShape2D_3lw4m")

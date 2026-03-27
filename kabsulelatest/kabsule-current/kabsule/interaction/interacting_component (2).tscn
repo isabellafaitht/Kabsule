@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://nu374abckp3e"]
+
+[ext_resource type="Script" uid="uid://bggvn06xe8va7" path="res://interaction/interacting_component.gd" id="1_y2nwr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w3vow"]
+radius = 22.36068
+
+[sub_resource type="LabelSettings" id="LabelSettings_yhend"]
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="InteractingComponent" type="Node2D"]
+script = ExtResource("1_y2nwr")
+
+[node name="InteractRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractRange"]
+shape = SubResource("CircleShape2D_w3vow")
+
+[node name="Label" type="Label" parent="InteractRange/CollisionShape2D"]
+z_index = 20
+offset_left = -43.0
+offset_top = -44.0
+offset_right = 42.0
+offset_bottom = -21.0
+text = "[e] interact"
+label_settings = SubResource("LabelSettings_yhend")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="InteractRange" to="." method="_on_interact_range_area_entered"]
+[connection signal="area_exited" from="InteractRange" to="." method="_on_interact_range_area_exited"]

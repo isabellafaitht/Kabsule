@@ -1,0 +1,206 @@
+[gd_scene load_steps=15 format=3 uid="uid://dkgblfemdpso1"]
+
+[ext_resource type="Script" uid="uid://b6esxcmkvxk8n" path="res://SCENES/LoadingScreen.gd" id="1_ghsbh"]
+[ext_resource type="Texture2D" uid="uid://cqkxqcpv0vh8x" path="res://Loading Assets/GandalfHardcore Background layers/Normal BG/GandalfHardcore Background layers_layer 5.png" id="2_exddo"]
+[ext_resource type="Texture2D" uid="uid://bhkyjh557u1tq" path="res://Loading Assets/cloud5.png" id="3_ne366"]
+[ext_resource type="Texture2D" uid="uid://dsjaiv40sw5uj" path="res://Loading Assets/cloud4.png" id="4_16u6t"]
+[ext_resource type="Texture2D" uid="uid://cd5ticg5kanxf" path="res://Loading Assets/cloud2.png" id="5_nelj6"]
+[ext_resource type="Texture2D" uid="uid://cnc8vhqkkvv6n" path="res://Loading Assets/sun.png" id="6_ac2vw"]
+[ext_resource type="Texture2D" uid="uid://j6smpeixnj1a" path="res://Loading Assets/GandalfHardcore Background layers/Normal BG/GandalfHardcore Background layers_layer 4.png" id="7_v7w4y"]
+[ext_resource type="Texture2D" uid="uid://ctxc063k46kcs" path="res://Loading Assets/GandalfHardcore Background layers/Normal BG/GandalfHardcore Background layers_layer 2.png" id="8_1cigu"]
+[ext_resource type="Texture2D" uid="uid://dafg1agjr0xom" path="res://Loading Assets/GandalfHardcore Background layers/Normal BG/GandalfHardcore Background layers_layer 3.png" id="8_exddo"]
+[ext_resource type="Texture2D" uid="uid://c3acbaihb4q32" path="res://Loading Assets/GandalfHardcore Background layers/Normal BG/GandalfHardcore Background layers_layer 1.png" id="9_hyxmm"]
+[ext_resource type="FontFile" uid="uid://ucvesqegj620" path="res://dialogue/font/ChiKareGo.ttf" id="11_16u6t"]
+
+[sub_resource type="Animation" id="Animation_16u6t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ne366"]
+resource_name = "fade_to_black"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nelj6"]
+_data = {
+&"RESET": SubResource("Animation_16u6t"),
+&"fade_to_black": SubResource("Animation_ne366")
+}
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ghsbh")
+
+[node name="BackgroundLayers" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.05, 0.05)
+motion_offset = Vector2(0.05, 0)
+motion_mirroring = Vector2(1024, 0)
+
+[node name="Sky" type="TextureRect" parent="BackgroundLayers/SkyLayer"]
+offset_right = 1154.0
+offset_bottom = 645.0
+texture = ExtResource("2_exddo")
+stretch_mode = 1
+
+[node name="CloudsLayer" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.1, 0.1)
+motion_offset = Vector2(0.2, 0)
+
+[node name="Cloud1" type="TextureRect" parent="BackgroundLayers/CloudsLayer"]
+offset_left = 969.0
+offset_top = 93.0
+offset_right = 1079.0
+offset_bottom = 128.0
+texture = ExtResource("3_ne366")
+stretch_mode = 1
+
+[node name="Cloud2" type="TextureRect" parent="BackgroundLayers/CloudsLayer"]
+offset_left = 573.0
+offset_top = 49.0
+offset_right = 646.0
+offset_bottom = 78.0
+texture = ExtResource("4_16u6t")
+stretch_mode = 1
+
+[node name="Cloud3" type="TextureRect" parent="BackgroundLayers/CloudsLayer"]
+offset_left = 316.0
+offset_top = 109.0
+offset_right = 359.0
+offset_bottom = 124.0
+texture = ExtResource("5_nelj6")
+stretch_mode = 1
+
+[node name="SunLayer" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.06, 0.06)
+
+[node name="Sun" type="TextureRect" parent="BackgroundLayers/SunLayer"]
+offset_left = 956.0
+offset_top = 40.0
+offset_right = 988.0
+offset_bottom = 72.0
+texture = ExtResource("6_ac2vw")
+stretch_mode = 1
+
+[node name="ShadowLayer" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.4, 0.4)
+motion_offset = Vector2(0.4, 0)
+motion_mirroring = Vector2(1024, 346)
+
+[node name="Shadow" type="TextureRect" parent="BackgroundLayers/ShadowLayer"]
+offset_left = -5.0
+offset_top = 173.0
+offset_right = 1152.0
+offset_bottom = 519.0
+texture = ExtResource("7_v7w4y")
+stretch_mode = 1
+
+[node name="Shadow1" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1024, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayers/Shadow1"]
+offset_left = 3.0
+offset_top = 217.0
+offset_right = 1027.0
+offset_bottom = 563.0
+texture = ExtResource("8_exddo")
+stretch_mode = 1
+
+[node name="Shadow-Tree" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.25, 0.25)
+motion_mirroring = Vector2(1024, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayers/Shadow-Tree"]
+offset_left = -2.0
+offset_top = 256.0
+offset_right = 1022.0
+offset_bottom = 602.0
+texture = ExtResource("8_1cigu")
+stretch_mode = 1
+
+[node name="Tree" type="ParallaxLayer" parent="BackgroundLayers"]
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(1024, 0)
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayers/Tree"]
+offset_left = -7.0
+offset_top = 317.0
+offset_right = 1017.0
+offset_bottom = 663.0
+texture = ExtResource("9_hyxmm")
+stretch_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nelj6")
+}
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -59.0
+offset_right = -29.0
+offset_bottom = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.61, 1.61)
+theme_override_fonts/font = ExtResource("11_16u6t")
+theme_override_font_sizes/font_size = 32
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -39.0
+offset_right = 66.0
+offset_bottom = -11.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("11_16u6t")
+theme_override_font_sizes/font_size = 32
+text = "Text"

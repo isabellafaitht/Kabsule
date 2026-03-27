@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=3 format=3 uid="uid://biugskbh265k7"]
+
+[ext_resource type="Script" uid="uid://dindp6doom0ga" path="res://SCENES/Inventory/ItemResource.gd" id="1_uvh4s"]
+[ext_resource type="Texture2D" uid="uid://bdtkllfe1b377" path="res://SCENES/Inventory/Items/download (1).png" id="2_84il5"]
+
+[resource]
+script = ExtResource("1_uvh4s")
+item_name = "crumpled_paper"
+texture = ExtResource("2_84il5")
+metadata/_custom_type_script = "uid://dindp6doom0ga"

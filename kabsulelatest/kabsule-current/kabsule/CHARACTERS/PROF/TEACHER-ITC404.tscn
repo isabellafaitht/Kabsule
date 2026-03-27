@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3 uid="uid://cjbm6wnx5c8el"]
+
+[ext_resource type="Script" uid="uid://dyj04246ycj37" path="res://CHARACTERS/PROF/teacher_itc_201.gd" id="1_pqt6p"]
+[ext_resource type="Texture2D" uid="uid://cm4pexgo1l8no" path="res://MetroCity/CharacterModel/Character Model (2).png" id="2_t5qb4"]
+[ext_resource type="Texture2D" uid="uid://ch4bugt4gqyhd" path="res://MetroCity/Outfits/Outfit6.png" id="3_tutig"]
+[ext_resource type="Texture2D" uid="uid://tnwl0rkllr51" path="res://MetroCity/Hair/Hair2.png" id="4_de65l"]
+[ext_resource type="Texture2D" uid="uid://cntrpv4umjf4a" path="res://Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/emojis-free/arrow.png" id="5_t5qb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_akjft"]
+size = Vector2(13, 25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_glcws"]
+radius = 18.027756
+
+[sub_resource type="Animation" id="Animation_tutig"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 35)]
+}
+
+[sub_resource type="Animation" id="Animation_t5qb4"]
+resource_name = "arrow"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 35), Vector2(0, 25)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_de65l"]
+_data = {
+&"RESET": SubResource("Animation_tutig"),
+&"arrow": SubResource("Animation_t5qb4")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_pqt6p")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(15, 17)
+texture = ExtResource("2_t5qb4")
+hframes = 24
+vframes = 6
+
+[node name="CLothes" type="Sprite2D" parent="Body"]
+texture = ExtResource("3_tutig")
+hframes = 24
+
+[node name="Sprite2D" type="Sprite2D" parent="Body"]
+texture = ExtResource("4_de65l")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Body"]
+z_index = 50
+position = Vector2(0, 35)
+texture = ExtResource("5_t5qb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(15, 18.5)
+shape = SubResource("RectangleShape2D_akjft")
+
+[node name="Interaction" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction"]
+position = Vector2(15, 20)
+shape = SubResource("CircleShape2D_glcws")
+debug_color = Color(0.6339755, 0.49567497, 0.5036167, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_de65l")
+}

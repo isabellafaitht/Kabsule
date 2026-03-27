@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://w7dil5ifbb1m"]
+
+[ext_resource type="Texture2D" uid="uid://ucd6i535a76g" path="res://GAME ASSETS/Shed (1).png" id="1_g4qmk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_myjcj"]
+size = Vector2(58.5, 40)
+
+[node name="SHED" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(51.999992, 141.61908)
+scale = Vector2(0.058531746, 0.058531765)
+texture = ExtResource("1_g4qmk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(48.75, 166)
+shape = SubResource("RectangleShape2D_myjcj")
